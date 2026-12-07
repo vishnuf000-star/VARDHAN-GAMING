@@ -57,11 +57,41 @@ footer{text-align:center;color:#888;padding:25px}
 </div>
 </main>
 <footer>© 2026 Vardhan Gaming</footer>
-<script>
-document.getElementById("registration").addEventListener("submit",function(e){
-e.preventDefault();
-document.getElementById("message").textContent=
-"Form design ready! Registration database connection is coming next.";
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-app.js";
+import { getFirestore, collection, addDoc } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyAmnKba1dpcke-U-lVqH5KGufmF37gWwX",
+  authDomain: "vfesoprts.firebaseapp.com",
+  projectId: "vfesoprts",
+  storageBucket: "vfesoprts.firebasestorage.app",
+  messagingSenderId: "730605796844",
+  appId: "1:730605796844:web:7b80cad7abdd23a8d154c9"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+
+document.getElementById("registration").addEventListener("submit", async function(e) {
+  e.preventDefault();
+
+  const message = document.getElementById("message");
+
+  try {
+    await addDoc(collection(db, "registrations"), {
+      playerName: document.querySelector('[name="playerName"]').value,
+      uid: document.querySelector('[name="uid"]').value,
+      tournamentType: document.querySelector('[name="tournamentType"]').value,
+      status: "pending",
+      createdAt: new Date()
+    });
+
+    message.textContent = "Registration submitted successfully!";
+  } catch (error) {
+    message.textContent = "Registration failed. Please try again.";
+    console.error(error);
+  }
 });
 </script>
 </body>
