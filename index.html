@@ -1,0 +1,68 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vardhan Gaming Tournament</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#090909;color:white;font-family:Arial,sans-serif}
+header{background:#171717;padding:22px;text-align:center;border-bottom:2px solid #e63946}
+h1{margin:0;color:#ff3548}
+.tag{color:#aaa;font-size:12px}
+main{padding:18px;max-width:600px;margin:auto}
+.card{background:#191919;padding:18px;border-radius:14px;margin:15px 0;border:1px solid #333}
+h2{color:#ff4655}
+button{background:#e63946;color:white;border:0;padding:13px;border-radius:8px;width:100%;font-weight:bold}
+input,select{width:100%;padding:13px;margin:8px 0 15px;border-radius:7px;border:1px solid #444;background:#252525;color:white}
+label{color:#ddd}
+footer{text-align:center;color:#888;padding:25px}
+</style>
+</head>
+<body>
+<header>
+<h1>VARDHAN GAMING</h1>
+<p class="tag">TOURNAMENT ARENA</p>
+</header>
+<main>
+<div class="card">
+<h2>Welcome Players!</h2>
+<p>Join our Free Fire tournaments and compete with other players.</p>
+</div>
+<div class="card">
+<h2>Register Tournament</h2>
+<form id="registration">
+<label>Player Name</label>
+<input name="name" required placeholder="Enter your name">
+<label>Free Fire UID</label>
+<input name="uid" required placeholder="Enter your UID">
+<label>In-game Name</label>
+<input name="ign" required placeholder="Enter game name">
+<label>Tournament Type</label>
+<select name="type">
+<option>Solo</option>
+<option>Squad</option>
+</select>
+<label>Entry Type</label>
+<select name="entry">
+<option>Free</option>
+<option>Paid</option>
+</select>
+<label>WhatsApp Number</label>
+<input name="phone" type="tel" required placeholder="Enter phone number">
+<button type="submit">REGISTER NOW</button>
+</form>
+<p id="message"></p>
+</div>
+</main>
+<footer>© 2026 Vardhan Gaming</footer>
+<script>
+document.getElementById("registration").addEventListener("submit",function(e){
+e.preventDefault();
+document.getElementById("message").textContent=
+"Form design ready! Registration database connection is coming next.";
+});
+</script>
+</body>
+</html>
