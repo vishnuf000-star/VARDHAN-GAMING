@@ -33,6 +33,9 @@ footer{text-align:center;color:#888;padding:25px}
 <div class="card">
 <h2>Register Tournament</h2>
 <form id="registration">
+  <input type="email" id="email" placeholder="Email" required>
+
+<input type="password" id="password" placeholder="Password" required>
 <label>Player Name</label>
 <input name="name" required placeholder="Enter your name">
 <label>Free Fire UID</label>
@@ -52,6 +55,7 @@ footer{text-align:center;color:#888;padding:25px}
 <label>WhatsApp Number</label>
 <input name="phone" type="tel" required placeholder="Enter phone number">
 <button type="submit">REGISTER NOW</button>
+  <p id="message"></p>
 </form>
 <p id="message"></p>
 </div>
@@ -60,7 +64,11 @@ footer{text-align:center;color:#888;padding:25px}
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-app.js";
 import { getFirestore, collection, addDoc } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-firestore.js";
-
+import {
+  getAuth,
+  createUserWithEmailAndPassword,
+  signInWithEmailAndPassword
+} from "https://www.gstatic.com/firebasejs/11.0.0/firebase-auth.js";
 const firebaseConfig = {
   apiKey: "AIzaSyAmnKba1dpcke-U-lVqH5KGufmF37gWwX",
   authDomain: "vfesoprts.firebaseapp.com",
@@ -71,13 +79,17 @@ const firebaseConfig = {
 };
 
 const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
 const db = getFirestore(app);
 
 document.getElementById("registration").addEventListener("submit", async function(e) {
   e.preventDefault();
 
   const message = document.getElementById("message");
+const email = document.getElementById("email").value;
+const password = document.getElementById("password").value;
 
+await createUserWithEmailAndPassword(auth, email, password);
   try {
     await addDoc(collection(db, "registrations"), {
       playerName: document.querySelector('[name="playerName"]').value,
